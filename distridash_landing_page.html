@@ -207,9 +207,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       animation: platformMarquee 26s linear infinite;
       will-change: transform;
     }
-    .platform-marquee:hover .platform-marquee-track {
-      animation-play-state: paused;
-    }
     @media (prefers-reduced-motion: reduce) {
       .animate-loop-pulse,
       .animate-flow-stream {
