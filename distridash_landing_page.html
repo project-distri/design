@@ -644,18 +644,50 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         `;
       }
 
-      function AttributionSankeyStage({ mrrTextRef, isStatic }) {
+      const getHeroAiLogo = (name) => {
+        const img = document.querySelector(`[data-ai="${name}"] img`);
+        return img ? img.getAttribute('src') : '';
+      };
+
+      function EditorialStepCopy({ step, align, className }) {
+        const alignClass =
+          align === 'right'
+            ? 'items-end text-right'
+            : 'items-start text-left';
         return html`
-          <div class="sankey-stage rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-md p-4 sm:p-5 flex flex-col">
-            <!-- 6-Column Fixed-Stage Sankey SVG (ditto Dashboard Attribution Flow, per-post Col 0) -->
-            <div class="w-full overflow-x-auto">
-              <svg
-                viewBox="-42 0 1122 376"
-                fill="none"
-                class="w-full min-w-[640px] lg:min-w-0 h-auto"
-                role="img"
-                aria-label="Fixed-stage Attribution Flow Sankey from individual posts through Content Bridge, Free Tools, Main Page, Signups, and Outcome tiers"
-              >
+          <div class=${`story-copy flex flex-col gap-3 ${alignClass} ${className || ''}`}>
+            <div class=${`flex items-center gap-3 ${align === 'right' ? 'flex-row-reverse' : ''}`}>
+              <span class="font-headline text-[56px] xl:text-[68px] leading-none tracking-[-0.04em] text-light-primary/20 tabular-nums select-none">
+                ${step.num}
+              </span>
+              <div class=${`flex flex-col gap-1.5 ${align === 'right' ? 'items-end' : 'items-start'}`}>
+                <span class="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-light-primary font-semibold">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">${step.icon}</span>
+                  ${step.eyebrow}
+                </span>
+                <span class="w-12 h-[2px] rounded-full bg-light-primary/60" aria-hidden="true"></span>
+              </div>
+            </div>
+            <h3 class="font-headline text-[32px] xl:text-[40px] leading-[1.08] tracking-[-0.025em] text-light-on-surface text-balance">
+              ${step.title}
+            </h3>
+            <p class="font-body text-[15px] xl:text-[16px] leading-[1.6] text-light-on-surface-variant text-pretty max-w-sm">
+              ${step.body}
+            </p>
+          </div>
+        `;
+      }
+
+      function AttributionSankeySvg({ mrrTextRef, isStatic, svgClass }) {
+        return html`
+          <svg
+            viewBox=${isStatic ? '-42 0 1122 376' : '-48 -4 500 356'}
+            preserveAspectRatio="xMidYMid meet"
+            fill="none"
+            class=${svgClass || 'w-full min-w-[640px] lg:min-w-0 h-auto'}
+            role="img"
+            aria-label="Fixed-stage Attribution Flow Sankey from individual posts through Content Bridge, Free Tools, Main Page, Signups, and Outcome tiers"
+          >
                 <defs>
                   <clipPath id=${isStatic ? 'sankey-clip-b2-static' : 'sankey-clip-b2'}>
                     <rect class="sankey-clip-b2-rect" x="118" y="0" width=${isStatic ? '514' : '0'} height="376" />
@@ -786,10 +818,154 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <text x="966" y="226" text-anchor="start" fill="#15803D" font-family="Instrument Sans, sans-serif" font-size="11">36 subs · $366</text>
 
                   <rect class="sankey-noise" x="946" y="238" width="12" height="88" rx="3" fill="#8C887F" />
-                  <text class="sankey-noise" x="966" y="279" text-anchor="start" fill="#1C1B18" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="600">Free &amp; Trialing</text>
+                  <text class="sankey-noise" x="966" y="279" text-anchor="start" fill="#1C1B18" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="600">Free & Trialing</text>
                   <text class="sankey-noise" x="966" y="294" text-anchor="start" fill="#5C5952" font-family="Instrument Sans, sans-serif" font-size="11">243 accounts</text>
                 </g>
               </svg>
+        `;
+      }
+
+      function AttributionSankeyStage({ mrrTextRef, isStatic }) {
+        return html`
+          <div class="sankey-stage rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-md p-4 sm:p-5 flex flex-col">
+            <div class="w-full overflow-x-auto">
+              <${AttributionSankeySvg} mrrTextRef=${mrrTextRef} isStatic=${isStatic} />
+            </div>
+          </div>
+        `;
+      }
+
+      function CampaignGuideVisual() {
+        const chatgptSrc = getHeroAiLogo('ChatGPT');
+        const claudeSrc = getHeroAiLogo('Claude');
+        const geminiSrc = getHeroAiLogo('Gemini');
+        return html`
+          <div class="step4-visual relative w-full h-full flex flex-col justify-center">
+            <div class="relative w-full h-[390px] xl:h-[430px]">
+              <!-- Animated Curved Flow Connectors (All Posts -> AI with logos -> New Post Strat) -->
+              <svg
+                viewBox="0 0 760 400"
+                preserveAspectRatio="none"
+                fill="none"
+                class="pointer-events-none absolute inset-0 w-full h-full"
+                aria-hidden="true"
+              >
+                <path class="s4-wire" d="M 192 84 C 258 84, 260 155, 326 155" stroke="#E85D2A" stroke-width="2" stroke-opacity="0.55" stroke-linecap="round" />
+                <path class="s4-wire" d="M 192 200 C 255 200, 265 200, 326 200" stroke="#DC2626" stroke-width="2" stroke-opacity="0.5" stroke-linecap="round" />
+                <path class="s4-wire" d="M 192 316 C 258 316, 260 245, 326 245" stroke="#334155" stroke-width="2" stroke-opacity="0.48" stroke-linecap="round" />
+
+                <path class="s4-wire-out" d="M 446 155 C 504 155, 508 84, 566 84" stroke="#15803D" stroke-width="2.2" stroke-opacity="0.65" stroke-linecap="round" />
+                <path class="s4-wire-out" d="M 446 200 C 504 200, 508 200, 566 200" stroke="#AA3000" stroke-width="2.2" stroke-opacity="0.65" stroke-linecap="round" />
+                <path class="s4-wire-out" d="M 446 245 C 504 245, 508 316, 566 316" stroke="#8C887F" stroke-width="1.8" stroke-opacity="0.5" stroke-linecap="round" />
+              </svg>
+
+              <!-- 3-Column Content Grid matching 3-4.jpeg -->
+              <div class="relative z-10 w-full h-full grid grid-cols-[26%_1fr_26%] items-center">
+                <!-- Column 1: All Posts (Reddit, YouTube, TikTok) -->
+                <div class="flex flex-col justify-between h-[330px] py-2">
+                  <div class="s4-post-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-[0_2px_8px_rgba(28,27,24,0.05)] p-3 flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-full bg-[#FF4500] flex items-center justify-center shrink-0" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" class="w-5 h-5 fill-white">
+                        <path d="M18.67 12c0-.8-.65-1.45-1.45-1.45-.39 0-.74.16-1 .41-1-.71-2.34-1.17-3.83-1.22l.65-3.07 2.13.45a1.05 1.05 0 1 0 .2-.65l-2.38-.5a.32.32 0 0 0-.38.24l-.72 3.43c-1.52.04-2.89.5-3.9 1.23-.26-.25-.61-.4-1-.4a1.45 1.45 0 0 0-.96 2.54c-.03.16-.05.33-.05.5 0 2.55 2.97 4.62 6.64 4.62s6.64-2.07 6.64-4.62c0-.17-.02-.34-.05-.5.58-.25.99-.83.99-1.51ZM8.52 13.43a1.05 1.05 0 1 1 2.1 0 1.05 1.05 0 0 1-2.1 0Zm6.96 0a1.05 1.05 0 1 1 2.1 0 1.05 1.05 0 0 1-2.1 0Zm-1.08 2.6c-.64.64-1.88.69-2.4.69-.52 0-1.76-.05-2.4-.69a.28.28 0 0 1 .4-.4c.41.4 1.27.55 2 .55.73 0 1.59-.15 2-.55a.28.28 0 0 1 .4.4Z"/>
+                      </svg>
+                    </span>
+                    <div class="min-w-0">
+                      <div class="font-headline text-[13px] text-light-on-surface leading-tight truncate">Reddit Post</div>
+                      <div class="font-mono text-[11px] text-success font-medium tabular-nums">$2,420 MRR</div>
+                    </div>
+                  </div>
+
+                  <div class="s4-post-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-[0_2px_8px_rgba(28,27,24,0.05)] p-3 flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-lg bg-[#FF0000] flex items-center justify-center shrink-0" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" class="w-5 h-5 fill-white">
+                        <path d="M9.75 15.5V8.5L16 12l-6.25 3.5Z"/>
+                      </svg>
+                    </span>
+                    <div class="min-w-0">
+                      <div class="font-headline text-[13px] text-light-on-surface leading-tight truncate">YouTube Video</div>
+                      <div class="font-mono text-[11px] text-success font-medium tabular-nums">$1,180 MRR</div>
+                    </div>
+                  </div>
+
+                  <div class="s4-post-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-[0_2px_8px_rgba(28,27,24,0.05)] p-3 flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-lg bg-[#111110] flex items-center justify-center shrink-0" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" class="w-5 h-5">
+                        <path fill="#25F4EE" d="M16.6 5.82c-.93-.85-1.5-2.05-1.6-3.32h-.4v12.02a2.6 2.6 0 1 1-1.8-2.48V9.25a5.36 5.36 0 0 0-.8-.06 5.4 5.4 0 1 0 5.4 5.4V8.94c1.05.75 2.33 1.19 3.7 1.19V7.35a4.2 4.2 0 0 1-4.5-1.53Z" transform="translate(-0.7 -0.5)"/>
+                        <path fill="#FE2C55" d="M16.6 5.82c-.93-.85-1.5-2.05-1.6-3.32h-.4v12.02a2.6 2.6 0 1 1-1.8-2.48V9.25a5.36 5.36 0 0 0-.8-.06 5.4 5.4 0 1 0 5.4 5.4V8.94c1.05.75 2.33 1.19 3.7 1.19V7.35a4.2 4.2 0 0 1-4.5-1.53Z" transform="translate(0.7 0.5)"/>
+                        <path fill="#FFFFFF" d="M16.6 5.82c-.93-.85-1.5-2.05-1.6-3.32h-.4v12.02a2.6 2.6 0 1 1-1.8-2.48V9.25a5.36 5.36 0 0 0-.8-.06 5.4 5.4 0 1 0 5.4 5.4V8.94c1.05.75 2.33 1.19 3.7 1.19V7.35a4.2 4.2 0 0 1-4.5-1.53Z"/>
+                      </svg>
+                    </span>
+                    <div class="min-w-0">
+                      <div class="font-headline text-[13px] text-light-on-surface leading-tight truncate">TikTok Clip</div>
+                      <div class="font-mono text-[11px] text-light-on-surface-variant tabular-nums">$680 MRR</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Column 2: AI with Logos Hub -->
+                <div class="flex flex-col items-center justify-center px-4">
+                  <div class="s4-ai-hub relative p-5 rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant shadow-[0_8px_28px_rgba(170,48,0,0.08)] flex flex-col items-center gap-3">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-mono text-[10px] uppercase tracking-[0.14em] text-light-primary font-semibold">
+                      <span class="material-symbols-outlined text-[13px]" aria-hidden="true">auto_awesome</span>
+                      AI Engine
+                    </span>
+                    <div class="grid grid-cols-2 gap-2.5">
+                      <span class="w-11 h-11 rounded-xl bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shadow-sm" title="ChatGPT">
+                        <img src=${chatgptSrc} alt="ChatGPT" class="w-6 h-6" />
+                      </span>
+                      <span class="w-11 h-11 rounded-xl bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shadow-sm" title="Claude">
+                        <img src=${claudeSrc} alt="Claude" class="w-6 h-6" />
+                      </span>
+                      <span class="w-11 h-11 rounded-xl bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shadow-sm" title="Gemini">
+                        <img src=${geminiSrc} alt="Gemini" class="w-6 h-6" />
+                      </span>
+                      <span class="w-11 h-11 rounded-xl bg-[#1F1F1F] border border-light-outline-variant flex items-center justify-center shadow-sm" title="Perplexity">
+                        <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M12 3v18M6.5 6.5 12 12l5.5-5.5M6.5 17.5 12 12l5.5 5.5"/>
+                          <rect x="4.5" y="8" width="15" height="8" rx="1"/>
+                        </svg>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Column 3: New Post Strategy Outputs -->
+                <div class="flex flex-col justify-between h-[330px] py-2">
+                  <div class="s4-strat-card rounded-xl bg-light-surface-container-lowest border border-success/30 shadow-[0_2px_10px_rgba(21,128,61,0.06)] p-3 flex flex-col gap-1">
+                    <span class="inline-flex self-start px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-mono text-[10px] font-semibold uppercase tracking-wide">
+                      Double down
+                    </span>
+                    <div class="font-body text-[12.5px] font-medium text-light-on-surface leading-snug">
+                      Pain-first founder story on Reddit
+                    </div>
+                  </div>
+
+                  <div class="s4-strat-card rounded-xl bg-light-surface-container-lowest border border-light-primary/30 shadow-[0_2px_10px_rgba(170,48,0,0.06)] p-3 flex flex-col gap-1">
+                    <span class="inline-flex self-start px-2 py-0.5 rounded-full bg-light-surface-container-low border border-light-primary/25 text-light-primary font-mono text-[10px] font-semibold uppercase tracking-wide">
+                      Test next
+                    </span>
+                    <div class="font-body text-[12.5px] font-medium text-light-on-surface leading-snug">
+                      Teardown breakdown on YouTube
+                    </div>
+                  </div>
+
+                  <div class="s4-strat-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-[0_2px_8px_rgba(28,27,24,0.04)] p-3 flex flex-col gap-1">
+                    <span class="inline-flex self-start px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-mono text-[10px] font-semibold uppercase tracking-wide">
+                      Stop doing
+                    </span>
+                    <div class="font-body text-[12.5px] font-medium text-light-on-surface-variant leading-snug">
+                      Generic feature launch clips
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Column Captions matching sketch labels -->
+            <div class="grid grid-cols-[26%_1fr_26%] items-center text-center pt-2">
+              <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-light-on-surface-variant">All posts</span>
+              <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-light-primary">AI with logos</span>
+              <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-light-on-surface-variant">New post strat</span>
             </div>
           </div>
         `;
@@ -803,7 +979,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const mrrTextRef = useRef(null);
         const [activeStep, setActiveStep] = useState(0);
         const [mobileActiveStep, setMobileActiveStep] = useState(0);
-        const [reducedMotion, setReducedMotion] = useState(false);
 
         function handleDraftClick() {
           const toast = document.getElementById('landing-toast');
@@ -819,14 +994,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         useGSAP(() => {
           const mm = gsap.matchMedia();
 
-          mm.add('(prefers-reduced-motion: reduce)', () => {
-            setReducedMotion(true);
-            setActiveStep(3);
-            setMobileActiveStep(3);
-          });
-
-          mm.add('(max-width: 1023px) and (prefers-reduced-motion: no-preference)', () => {
-            setReducedMotion(false);
+          mm.add('(max-width: 1023px)', () => {
             setMobileActiveStep(0);
             [0, 1, 2, 3].forEach((idx) => {
               const cardEl = containerRef.current && containerRef.current.querySelector(`.mobile-step-card-${idx}`);
@@ -840,18 +1008,52 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             });
           });
 
-          mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
-            setReducedMotion(false);
+          mm.add('(min-width: 1024px)', () => {
             const scopeEl = pinStageRef.current;
             if (!scopeEl) return;
 
-            // Initial Beat 1 state: Col 0 Posts visible; clipPaths at 0 width ready to flow left-to-right
-            gsap.set('.sankey-clip-b2-rect', { attr: { width: 0 } });
+            const svgEl = scopeEl.querySelector('.sankey-story-svg');
+            const frameEl = scopeEl.querySelector('.sankey-story-frame');
+            const fadeLeftEl = scopeEl.querySelector('.sankey-fade-left');
+            const fadeRightEl = scopeEl.querySelector('.sankey-fade-right');
+
+            // Numeric camera proxy for bulletproof smooth SVG viewBox panning/zooming
+            const cam = { x: -48, y: -4, w: 500, h: 356 };
+            const applyCam = () => {
+              if (svgEl) {
+                svgEl.setAttribute('viewBox', `${cam.x.toFixed(1)} ${cam.y.toFixed(1)} ${cam.w.toFixed(1)} ${cam.h.toFixed(1)}`);
+              }
+            };
+            applyCam();
+
+            // Prepare Step 4 connector stroke-draw lengths
+            scopeEl.querySelectorAll('.s4-wire, .s4-wire-out').forEach((wire) => {
+              const len = wire.getTotalLength();
+              gsap.set(wire, { strokeDasharray: len, strokeDashoffset: len });
+            });
+
+            // Initial Step 1 state: Starting area on LEFT (clear left -> vanishing right), Text 01 on RIGHT
+            gsap.set(frameEl, { left: '0%', width: '62%', top: '14%', height: '72%', opacity: 1, y: 0, scale: 1 });
+            gsap.set(fadeLeftEl, { opacity: 0 });
+            gsap.set(fadeRightEl, { opacity: 1 });
+            gsap.set('.sankey-clip-b2-rect', { attr: { width: 340 } });
             gsap.set('.sankey-clip-b3-skip-rect', { attr: { width: 0 } });
             gsap.set('.sankey-clip-b3-rect', { attr: { width: 0 } });
-            gsap.set('.sankey-b2-node', { opacity: 0.15 });
+            gsap.set('.sankey-b2-node', { opacity: 0.78 });
             gsap.set('.sankey-b3-node', { opacity: 0.15 });
             gsap.set('.sankey-b3-bar', { scaleY: 0, transformOrigin: 'bottom center' });
+
+            // Copy initial states: only Step 01 visible at start
+            gsap.set('.story-copy-0', { opacity: 1, y: 42 });
+            gsap.set('.story-copy-1', { opacity: 0, y: 95 });
+            gsap.set('.story-copy-2', { opacity: 0, y: 95 });
+            gsap.set('.story-copy-3', { opacity: 0, y: 90 });
+
+            // Step 4 "Full different" diagram starts hidden
+            gsap.set('.step4-wrap', { opacity: 0, y: 56 });
+            gsap.set('.s4-post-card', { opacity: 0, x: -24 });
+            gsap.set('.s4-ai-hub', { opacity: 0, scale: 0.88 });
+            gsap.set('.s4-strat-card', { opacity: 0, x: 24 });
 
             if (mrrTextRef.current) {
               mrrTextRef.current.textContent = '0 paid · $0';
@@ -861,16 +1063,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               scrollTrigger: {
                 trigger: scopeEl,
                 start: 'top top',
-                end: () => '+=' + window.innerHeight * 3.2,
+                end: () => '+=' + window.innerHeight * 4.5,
                 pin: true,
-                scrub: 0.5,
+                scrub: 0.6,
                 invalidateOnRefresh: true,
                 anticipatePin: 1,
                 onUpdate: (self) => {
-                  const idx = Math.min(3, Math.floor(self.progress * 4));
+                  const p = self.progress;
+                  const idx = p < 0.23 ? 0 : p < 0.49 ? 1 : p < 0.74 ? 2 : 3;
                   setActiveStep((prev) => (prev === idx ? prev : idx));
                   if (progressBarRef.current) {
-                    progressBarRef.current.style.transform = `scaleX(${Math.max(0.06, self.progress)})`;
+                    progressBarRef.current.style.transform = `scaleX(${Math.max(0.06, p)})`;
                   }
                 }
               }
@@ -878,29 +1081,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             scrollTriggerRef.current = tl.scrollTrigger;
 
-            // Helper: smoothly scrub a CornerCard from white (#FFFFFF) to brown (#AA3000)
-            function animateCardToBrown(cardNum, startAt) {
-              const sel = `.corner-card-${cardNum}`;
-              tl.to(sel, { backgroundColor: '#AA3000', borderColor: '#AA3000', color: '#FFFFFF', duration: 0.45, ease: 'power2.out' }, startAt)
-                .to(`${sel} .card-icon-box`, { backgroundColor: '#FFFFFF', borderColor: '#FFFFFF', duration: 0.45, ease: 'power2.out' }, startAt)
-                .to(`${sel} .card-num, ${sel} .card-eyebrow, ${sel} .card-title, ${sel} .card-body`, { color: '#FFFFFF', duration: 0.45, ease: 'power2.out' }, startAt);
-            }
+            // STEP 1 (0.00 -> 0.90): Starting area LEFT (clear -> vanishing right) + Text 01 moves bottom -> up on RIGHT
+            tl.fromTo('.sankey-post-win', { scaleY: 0.78, transformOrigin: 'top center' }, { scaleY: 1, duration: 0.5, ease: 'power2.out' }, 0.05)
+              .to('.story-copy-0', { y: -22, duration: 0.85, ease: 'none' }, 0.00);
 
-            // Beat 1 (0.00 - 0.25 | t: 0 -> 1): Card 1 turns brown & Post Bars launch
-            animateCardToBrown(1, 0.05);
-            tl.fromTo('.sankey-post-win', { scaleY: 0.7, transformOrigin: 'top center' }, { scaleY: 1, duration: 0.5, ease: 'power2.out' }, 0.05);
+            // STEP 1 -> STEP 2 (0.85 -> 1.85):
+            // Text 01 goes up & out; Sankey shifts toward RIGHT onto MIDDLE part; Text 02 rises down -> up on LEFT
+            tl.to('.story-copy-0', { opacity: 0, y: -130, duration: 0.5, ease: 'power2.in' }, 0.85)
+              .to(frameEl, { left: '36%', width: '64%', duration: 0.95, ease: 'power2.inOut' }, 0.90)
+              .to(cam, { x: 170, y: -4, w: 540, h: 356, duration: 0.95, ease: 'power2.inOut', onUpdate: applyCam }, 0.90)
+              .to(fadeLeftEl, { opacity: 0.9, duration: 0.45, ease: 'power2.out' }, 1.05)
+              .to(fadeRightEl, { opacity: 0, duration: 0.45, ease: 'power2.out' }, 1.05)
+              .to('.sankey-b2-node', { opacity: 1, duration: 0.35, ease: 'power2.out' }, 1.00)
+              .to('.sankey-clip-b2-rect', { attr: { width: 514 }, duration: 0.85, ease: 'power2.inOut' }, 1.00)
+              .to('.story-copy-1', { opacity: 1, y: 0, duration: 0.65, ease: 'power2.out' }, 1.15)
+              .to('.story-copy-1', { y: -28, duration: 0.55, ease: 'none' }, 1.80);
 
-            // Beat 2 (0.25 - 0.50 | t: 1 -> 2): Card 2 turns brown, filled ribbons reveal left-to-right across Bridge -> Tools -> Main Page
-            animateCardToBrown(2, 1.0);
-            tl.to('.sankey-b2-node', { opacity: 1, duration: 0.35, ease: 'power2.out' }, 1.0)
-              .to('.sankey-clip-b2-rect', { attr: { width: 514 }, duration: 0.9, ease: 'power2.inOut' }, 1.05);
-
-            // Beat 3 (0.50 - 0.75 | t: 2 -> 3): Card 3 turns brown, Main Page -> Signups -> Outcome Tiers reveal + MRR counter ticks up
-            animateCardToBrown(3, 2.0);
-            tl.to('.sankey-b3-node', { opacity: 1, duration: 0.35, ease: 'power2.out' }, 2.0)
-              .to('.sankey-clip-b3-skip-rect', { attr: { width: 684 }, duration: 0.7, ease: 'power2.inOut' }, 2.0)
-              .to('.sankey-clip-b3-rect', { attr: { width: 306 }, duration: 0.75, ease: 'power2.inOut' }, 2.05)
-              .to('.sankey-b3-bar', { scaleY: 1, duration: 0.45, stagger: 0.08, ease: 'power3.out' }, 2.3);
+            // STEP 2 -> STEP 3 (2.15 -> 3.20):
+            // Text 02 keeps going up & out; Sankey shifts to LAST / RIGHT end on LEFT; Text 03 rises up on RIGHT
+            tl.to('.story-copy-1', { opacity: 0, y: -135, duration: 0.5, ease: 'power2.in' }, 2.15)
+              .to(frameEl, { left: '0%', width: '62%', duration: 0.95, ease: 'power2.inOut' }, 2.20)
+              .to(cam, { x: 600, y: -4, w: 496, h: 356, duration: 0.95, ease: 'power2.inOut', onUpdate: applyCam }, 2.20)
+              .to(fadeLeftEl, { opacity: 0.78, duration: 0.45, ease: 'power2.out' }, 2.35)
+              .to(fadeRightEl, { opacity: 0, duration: 0.45, ease: 'power2.out' }, 2.35)
+              .to('.sankey-b3-node', { opacity: 1, duration: 0.35, ease: 'power2.out' }, 2.30)
+              .to('.sankey-clip-b3-skip-rect', { attr: { width: 684 }, duration: 0.7, ease: 'power2.inOut' }, 2.30)
+              .to('.sankey-clip-b3-rect', { attr: { width: 306 }, duration: 0.75, ease: 'power2.inOut' }, 2.35)
+              .to('.sankey-b3-bar', { scaleY: 1, duration: 0.45, stagger: 0.08, ease: 'power3.out' }, 2.55)
+              .to('.story-copy-2', { opacity: 1, y: 0, duration: 0.65, ease: 'power2.out' }, 2.45)
+              .to('.story-copy-2', { y: -24, duration: 0.5, ease: 'none' }, 3.10);
 
             const mrrProxy = { val: 0, paid: 0 };
             tl.to(mrrProxy, {
@@ -913,11 +1122,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   mrrTextRef.current.textContent = `${Math.round(mrrProxy.paid)} paid · $${Math.round(mrrProxy.val).toLocaleString()}`;
                 }
               }
-            }, 2.15);
+            }, 2.40);
 
-            // Beat 4 (0.75 - 1.00 | t: 3 -> 4): Card 4 turns brown & AI dims $0 noise
-            animateCardToBrown(4, 3.0);
-            tl.to('.sankey-noise', { opacity: 0.25, duration: 0.4, ease: 'power2.out' }, 3.05);
+            // STEP 3 -> STEP 4 "FULL DIFFERENT" (3.40 -> 4.65):
+            // Sankey + Text 03 exit upward/out; Text 04 rises to top on LEFT; All Posts -> AI with logos -> New Post Strat animates in on RIGHT
+            tl.to('.story-copy-2', { opacity: 0, y: -120, duration: 0.45, ease: 'power2.in' }, 3.40)
+              .to(frameEl, { opacity: 0, y: -36, scale: 0.96, duration: 0.55, ease: 'power2.in' }, 3.45)
+              .to('.step4-wrap', { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }, 3.70)
+              .to('.story-copy-3', { opacity: 1, y: 0, duration: 0.65, ease: 'power2.out' }, 3.70)
+              .to('.s4-post-card', { opacity: 1, x: 0, duration: 0.4, stagger: 0.08, ease: 'power2.out' }, 3.80)
+              .to('.s4-wire', { strokeDashoffset: 0, duration: 0.45, stagger: 0.05, ease: 'power2.inOut' }, 3.95)
+              .to('.s4-ai-hub', { opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(1.4)' }, 4.05)
+              .to('.s4-wire-out', { strokeDashoffset: 0, duration: 0.45, stagger: 0.05, ease: 'power2.inOut' }, 4.20)
+              .to('.s4-strat-card', { opacity: 1, x: 0, duration: 0.4, stagger: 0.08, ease: 'power2.out' }, 4.30)
+              .to({}, { duration: 0.25 });
           });
 
           ScrollTrigger.refresh();
@@ -929,31 +1147,84 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             setActiveStep(index);
             return;
           }
-          const targetProgress = (index + 0.35) / 4;
+          const targets = [0.06, 0.39, 0.66, 0.96];
+          const targetProgress = targets[Math.min(3, Math.max(0, index))];
           const targetY = st.start + targetProgress * (st.end - st.start);
           window.scrollTo({ top: targetY, behavior: 'smooth' });
         }
 
         return html`
           <div ref=${containerRef} class="relative w-full">
-            <!-- DESKTOP PINNED 4-CORNER + CENTER SANKEY STAGE (>= lg) -->
+            <!-- DESKTOP PINNED 4-BEAT STORYBOARD STAGE (>= lg) -->
             <div
               ref=${pinStageRef}
-              class=${`hidden lg:flex relative w-full ${reducedMotion ? 'py-6' : 'min-h-screen'} flex-col items-center justify-center pt-20 pb-8 px-5`}
+              class="hidden lg:block relative w-full h-screen overflow-hidden"
             >
-              <!-- Clean 4-Step Flow Progress Indicator (01 -> 02 -> 03 -> 04) -->
-              ${!reducedMotion && html`
-                <div class="mb-4 flex flex-col items-center gap-1.5">
+              <div class="relative w-full max-w-[1400px] h-full mx-auto">
+                <!-- Steps 1-3: Zooming & Shifting Sankey Flow Frame (seamlessly fades into #FAF9F6 canvas) -->
+                <div
+                  class="sankey-story-frame absolute overflow-hidden"
+                  style=${{ left: '0%', width: '62%', top: '14%', height: '72%' }}
+                >
+                  <${AttributionSankeySvg}
+                    mrrTextRef=${mrrTextRef}
+                    isStatic=${false}
+                    svgClass="sankey-story-svg w-full h-full"
+                  />
+                  <!-- Left edge fade (softens incoming ribbons in Steps 2 & 3) -->
+                  <div
+                    class="sankey-fade-left pointer-events-none absolute inset-y-0 left-0 w-[22%]"
+                    style=${{ opacity: 0, background: 'linear-gradient(to right, #FAF9F6 0%, rgba(250, 249, 246, 0.9) 34%, rgba(250, 249, 246, 0) 100%)' }}
+                    aria-hidden="true"
+                  ></div>
+                  <!-- Right edge fade (Clear LEFT -> Vanishing RIGHT in Step 1) -->
+                  <div
+                    class="sankey-fade-right pointer-events-none absolute inset-y-0 right-0 w-[42%]"
+                    style=${{ opacity: 1, background: 'linear-gradient(to left, #FAF9F6 0%, rgba(250, 249, 246, 0.92) 32%, rgba(250, 249, 246, 0) 100%)' }}
+                    aria-hidden="true"
+                  ></div>
+                </div>
+
+                <!-- Step 1 Copy (RIGHT — comes from bottom to up) -->
+                <div class="pointer-events-none absolute right-[5%] top-[34%] w-[34%] max-w-[400px] z-10">
+                  <${EditorialStepCopy} step=${STEPS[0]} align="right" className="story-copy-0" />
+                </div>
+
+                <!-- Step 2 Copy (LEFT — down to up) -->
+                <div class="pointer-events-none absolute left-[5%] top-[38%] w-[32%] max-w-[390px] z-10">
+                  <${EditorialStepCopy} step=${STEPS[1]} align="left" className="story-copy-1" />
+                </div>
+
+                <!-- Step 3 Copy (RIGHT — coming up) -->
+                <div class="pointer-events-none absolute right-[4%] top-[38%] w-[33%] max-w-[390px] z-10">
+                  <${EditorialStepCopy} step=${STEPS[2]} align="right" className="story-copy-2" />
+                </div>
+
+                <!-- Step 4 Copy (LEFT — coming to top) -->
+                <div class="pointer-events-none absolute left-[5%] top-[32%] w-[31%] max-w-[380px] z-10">
+                  <${EditorialStepCopy} step=${STEPS[3]} align="left" className="story-copy-3" />
+                </div>
+
+                <!-- Step 4 Visual ("Full different": All Posts -> AI with logos -> New Post Strat) -->
+                <div
+                  class="step4-wrap pointer-events-none absolute right-[4%] top-[14%] w-[58%] h-[72%] z-10"
+                  style=${{ opacity: 0 }}
+                >
+                  <${CampaignGuideVisual} />
+                </div>
+
+                <!-- Bottom-Center Step Progress Pill (01 -> 02 -> 03 -> 04) -->
+                <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1.5">
                   <div
                     aria-label="How It Works step progress"
-                    class="relative inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant shadow-sm"
+                    class="relative inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-light-surface-container-lowest/95 backdrop-blur border border-light-outline-variant shadow-sm"
                   >
                     ${STEPS.map((step, idx) => html`
                       <div key=${step.num} class="flex items-center gap-1.5">
                         <button
                           type="button"
                           onClick=${() => jumpToStep(idx)}
-                          class=${`px-3 py-1 rounded-full font-mono text-mono-sm tabular-nums transition-colors ${
+                          class=${`px-3 py-1 rounded-full font-mono text-mono-sm tabular-nums transition-colors cursor-pointer ${
                             activeStep === idx
                               ? 'bg-light-primary text-light-on-primary font-semibold'
                               : 'text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low'
@@ -974,59 +1245,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     ></div>
                   </div>
                 </div>
-              `}
-
-              <!-- 4 Corner Cards framing the Central Attribution Flow Sankey -->
-              <div class="w-full max-w-[1320px] mx-auto grid grid-cols-[232px_minmax(0,1fr)_232px] gap-4 items-center">
-                <!-- Left Column: Step 01 (Top-Left) + Step 03 (Bottom-Left) -->
-                <div class="flex flex-col gap-4">
-                  <${CornerCard}
-                    step=${STEPS[0]}
-                    index=${0}
-                    isActive=${reducedMotion}
-                    onClick=${() => jumpToStep(0)}
-                  />
-                  <${CornerCard}
-                    step=${STEPS[2]}
-                    index=${2}
-                    isActive=${reducedMotion}
-                    onClick=${() => jumpToStep(2)}
-                  />
-                </div>
-
-                <!-- Center Stage: Scroll-Animated Attribution Flow Sankey -->
-                <div class="min-w-0">
-                  <${AttributionSankeyStage}
-                    activeStep=${reducedMotion ? 3 : activeStep}
-                    onDraftClick=${handleDraftClick}
-                    mrrTextRef=${mrrTextRef}
-                    isStatic=${reducedMotion}
-                  />
-                </div>
-
-                <!-- Right Column: Step 02 (Top-Right) + Step 04 (Bottom-Right) -->
-                <div class="flex flex-col gap-4">
-                  <${CornerCard}
-                    step=${STEPS[1]}
-                    index=${1}
-                    isActive=${reducedMotion}
-                    onClick=${() => jumpToStep(1)}
-                  />
-                  <${CornerCard}
-                    step=${STEPS[3]}
-                    index=${3}
-                    isActive=${reducedMotion}
-                    onClick=${() => jumpToStep(3)}
-                  />
-                </div>
               </div>
             </div>
 
             <!-- MOBILE / TABLET STACK (< lg) -->
             <div class="lg:hidden max-w-2xl mx-auto px-6 py-4 flex flex-col gap-5">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <${CornerCard} step=${STEPS[0]} index=${0} isActive=${reducedMotion ? true : mobileActiveStep >= 0} className="mobile-step-card-0" onClick=${() => setMobileActiveStep(0)} />
-                <${CornerCard} step=${STEPS[1]} index=${1} isActive=${reducedMotion ? true : mobileActiveStep >= 1} className="mobile-step-card-1" onClick=${() => setMobileActiveStep(1)} />
+                <${CornerCard} step=${STEPS[0]} index=${0} isActive=${mobileActiveStep >= 0} className="mobile-step-card-0" onClick=${() => setMobileActiveStep(0)} />
+                <${CornerCard} step=${STEPS[1]} index=${1} isActive=${mobileActiveStep >= 1} className="mobile-step-card-1" onClick=${() => setMobileActiveStep(1)} />
               </div>
 
               <${AttributionSankeyStage}
@@ -1036,8 +1262,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               />
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <${CornerCard} step=${STEPS[2]} index=${2} isActive=${reducedMotion ? true : mobileActiveStep >= 2} className="mobile-step-card-2" onClick=${() => setMobileActiveStep(2)} />
-                <${CornerCard} step=${STEPS[3]} index=${3} isActive=${reducedMotion ? true : mobileActiveStep >= 3} className="mobile-step-card-3" onClick=${() => setMobileActiveStep(3)} />
+                <${CornerCard} step=${STEPS[2]} index=${2} isActive=${mobileActiveStep >= 2} className="mobile-step-card-2" onClick=${() => setMobileActiveStep(2)} />
+                <${CornerCard} step=${STEPS[3]} index=${3} isActive=${mobileActiveStep >= 3} className="mobile-step-card-3" onClick=${() => setMobileActiveStep(3)} />
               </div>
             </div>
           </div>
