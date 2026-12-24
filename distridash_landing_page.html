@@ -733,35 +733,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <path class="sankey-noise" d="M 812 206 C 875 206, 885 238, 946 238 L 946 326 C 885 326, 875 294, 812 294 Z" fill="#EEEDE7" opacity="0.88" />
                 </g>
 
-                <!-- CONTINUOUS FLOW STREAMS (visible data pulses along the paths) -->
-                <path
-                  id="flow-path-1"
-                  class="sankey-flow-stream-1 animate-flow-stream"
-                  d="M 118 83 C 190 83, 200 83, 270 83 C 360 83, 370 142, 450 142 C 540 142, 550 128, 630 128 C 715 128, 725 135, 800 135 C 875 135, 885 147, 946 147"
-                  stroke="#E85D2A"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  opacity="0.72"
-                />
-                <path
-                  id="flow-path-2"
-                  class="sankey-flow-stream-2 animate-flow-stream"
-                  d="M 118 119 C 190 119, 200 147, 270 147 C 400 147, 510 93, 630 93 C 715 93, 725 80, 800 80 C 875 80, 885 78, 946 78"
-                  stroke="#0D9488"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  opacity="0.68"
-                />
-                <path
-                  id="flow-path-3"
-                  class="sankey-flow-stream-3 animate-flow-stream"
-                  d="M 118 177 C 290 177, 460 225, 630 225 C 715 225, 725 193, 800 193 C 875 193, 885 215, 946 215"
-                  stroke="#15803D"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  opacity="0.62"
-                />
-
                 <!-- COL 0 BARS & LABELS: Per-Post (Beat 1) -->
                 <rect class="sankey-post-win" x="106" y="64" width="12" height="140" rx="3" fill="#E85D2A" />
                 <text x="98" y="128" text-anchor="end" fill="#1C1B18" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="600">How we hit $4K MRR</text>
@@ -818,30 +789,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <text class="sankey-noise" x="966" y="279" text-anchor="start" fill="#1C1B18" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="600">Free &amp; Trialing</text>
                   <text class="sankey-noise" x="966" y="294" text-anchor="start" fill="#5C5952" font-family="Instrument Sans, sans-serif" font-size="11">243 accounts</text>
                 </g>
-
-                <!-- BEAT 4: AI RETURN LOOP ARC (Outcome -> Winning Post) -->
-                <path
-                  id="ai-return-path"
-                  class="sankey-win-highlight"
-                  d="M 952 332 C 740 370, 320 370, 112 210"
-                  stroke="#AA3000"
-                  stroke-width="2.6"
-                  stroke-linecap="round"
-                />
-                <path
-                  class="sankey-win-head"
-                  d="M 107 220 L 112 208 L 122 215"
-                  stroke="#AA3000"
-                  stroke-width="2.6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-
-                <!-- SCROLL-SCRUBBED DATA PACKETS (ride along the exact SVG paths as you scroll!) -->
-                <circle class="flow-dot-1" cx="118" cy="83" r="6" fill="#AA3000" stroke="#FFFFFF" stroke-width="2" />
-                <circle class="flow-dot-2" cx="118" cy="119" r="5.5" fill="#0D9488" stroke="#FFFFFF" stroke-width="2" />
-                <circle class="flow-dot-3" cx="118" cy="177" r="5.5" fill="#15803D" stroke="#FFFFFF" stroke-width="2" />
-                <circle class="flow-dot-ai" cx="952" cy="332" r="6" fill="#AA3000" stroke="#FFFFFF" stroke-width="2" />
               </svg>
             </div>
           </div>
@@ -898,13 +845,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             const scopeEl = pinStageRef.current;
             if (!scopeEl) return;
 
-            // Prepare AI return loop stroke length for Beat 4
-            const aiReturnPath = scopeEl.querySelector('#ai-return-path');
-            if (aiReturnPath) {
-              const len = aiReturnPath.getTotalLength();
-              gsap.set(aiReturnPath, { strokeDasharray: len, strokeDashoffset: len });
-            }
-
             // Initial Beat 1 state: Col 0 Posts visible; clipPaths at 0 width ready to flow left-to-right
             gsap.set('.sankey-clip-b2-rect', { attr: { width: 0 } });
             gsap.set('.sankey-clip-b3-skip-rect', { attr: { width: 0 } });
@@ -912,9 +852,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             gsap.set('.sankey-b2-node', { opacity: 0.15 });
             gsap.set('.sankey-b3-node', { opacity: 0.15 });
             gsap.set('.sankey-b3-bar', { scaleY: 0, transformOrigin: 'bottom center' });
-            gsap.set('.sankey-flow-stream-1, .sankey-flow-stream-2, .sankey-flow-stream-3', { opacity: 0 });
-            gsap.set('.sankey-win-highlight, .sankey-win-head', { opacity: 0 });
-            gsap.set('.flow-dot-ai', { opacity: 0 });
 
             if (mrrTextRef.current) {
               mrrTextRef.current.textContent = '0 paid · $0';
@@ -941,25 +878,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             scrollTriggerRef.current = tl.scrollTrigger;
 
-            // Helper: scrub a glowing data packet circle along an SVG path
-            function attachFlowDot(dotSelector, pathSelector, startAt, dur, easeMode) {
-              const dotEl = scopeEl.querySelector(dotSelector);
-              const pathEl = scopeEl.querySelector(pathSelector);
-              if (!dotEl || !pathEl) return;
-              const len = pathEl.getTotalLength();
-              const proxy = { p: 0 };
-              tl.to(proxy, {
-                p: 1,
-                duration: dur,
-                ease: easeMode || 'none',
-                onUpdate: () => {
-                  const pt = pathEl.getPointAtLength(proxy.p * len);
-                  dotEl.setAttribute('cx', pt.x.toFixed(1));
-                  dotEl.setAttribute('cy', pt.y.toFixed(1));
-                }
-              }, startAt);
-            }
-
             // Helper: smoothly scrub a CornerCard from white (#FFFFFF) to brown (#AA3000)
             function animateCardToBrown(cardNum, startAt) {
               const sel = `.corner-card-${cardNum}`;
@@ -968,15 +886,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 .to(`${sel} .card-num, ${sel} .card-eyebrow, ${sel} .card-title, ${sel} .card-body`, { color: '#FFFFFF', duration: 0.45, ease: 'power2.out' }, startAt);
             }
 
-            // Continuous end-to-end data packet flow from Beat 1 (t=0.15) to Beat 3 (t=2.9)
-            attachFlowDot('.flow-dot-1', '#flow-path-1', 0.15, 2.75, 'power1.inOut');
-            attachFlowDot('.flow-dot-2', '#flow-path-2', 0.25, 2.65, 'power1.inOut');
-            attachFlowDot('.flow-dot-3', '#flow-path-3', 0.35, 2.55, 'power1.inOut');
-
-            // Beat 1 (0.00 - 0.25 | t: 0 -> 1): Card 1 turns brown, Post Bars launch & streams begin pulsing
+            // Beat 1 (0.00 - 0.25 | t: 0 -> 1): Card 1 turns brown & Post Bars launch
             animateCardToBrown(1, 0.05);
-            tl.fromTo('.sankey-post-win', { scaleY: 0.7, transformOrigin: 'top center' }, { scaleY: 1, duration: 0.5, ease: 'power2.out' }, 0.05)
-              .to('.sankey-flow-stream-1, .sankey-flow-stream-2, .sankey-flow-stream-3', { opacity: 0.72, duration: 0.4, stagger: 0.08 }, 0.45);
+            tl.fromTo('.sankey-post-win', { scaleY: 0.7, transformOrigin: 'top center' }, { scaleY: 1, duration: 0.5, ease: 'power2.out' }, 0.05);
 
             // Beat 2 (0.25 - 0.50 | t: 1 -> 2): Card 2 turns brown, filled ribbons reveal left-to-right across Bridge -> Tools -> Main Page
             animateCardToBrown(2, 1.0);
@@ -1003,15 +915,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               }
             }, 2.15);
 
-            // Beat 4 (0.75 - 1.00 | t: 3 -> 4): Card 4 turns brown, AI dims $0 noise, sends AI feedback dot back to winning post
+            // Beat 4 (0.75 - 1.00 | t: 3 -> 4): Card 4 turns brown & AI dims $0 noise
             animateCardToBrown(4, 3.0);
-            tl.to('.sankey-noise', { opacity: 0.25, duration: 0.4, ease: 'power2.out' }, 3.05)
-              .to('.sankey-flow-stream-2, .sankey-flow-stream-3', { opacity: 0.22, duration: 0.35 }, 3.05)
-              .to('.sankey-win-highlight', { opacity: 1, strokeDashoffset: 0, duration: 0.65, ease: 'power2.inOut' }, 3.15)
-              .to('.flow-dot-ai', { opacity: 1, duration: 0.15 }, 3.15)
-              .to('.sankey-win-head', { opacity: 1, duration: 0.2 }, 3.75);
-
-            attachFlowDot('.flow-dot-ai', '#ai-return-path', 3.15, 0.65, 'power2.inOut');
+            tl.to('.sankey-noise', { opacity: 0.25, duration: 0.4, ease: 'power2.out' }, 3.05);
           });
 
           ScrollTrigger.refresh();
