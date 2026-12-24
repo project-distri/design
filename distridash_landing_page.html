@@ -213,7 +213,155 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         animation: none;
       }
     }
+
+    /* Smooth theme switching */
+    body, header, footer {
+      transition: background-color 180ms ease-out, color 180ms ease-out, border-color 180ms ease-out;
+    }
+
+    /* Theme toggle icon swap */
+    #theme-toggle .icon-sun { display: none; }
+    #theme-toggle .icon-moon { display: block; }
+    html.dark #theme-toggle .icon-sun { display: block; }
+    html.dark #theme-toggle .icon-moon { display: none; }
+
+    /* Official DistriDash Dark Palette (strictly from distridash_design_system.md) */
+    html.dark { color-scheme: dark; }
+    html.dark body,
+    html.dark .bg-light-surface { background-color: #161513; }
+    html.dark .bg-light-surface-container-low { background-color: #24221F; }
+    html.dark .bg-light-surface-container { background-color: #2A2824; }
+    html.dark .bg-light-surface-container-lowest { background-color: #1E1D1A; }
+    html.dark .bg-light-surface-container-lowest\/95 { background-color: rgba(30, 29, 26, 0.92); }
+    html.dark .bg-light-on-surface { background-color: #2A2824; }
+    html.dark .bg-light-primary { background-color: #FFB59F; }
+    html.dark .hover\:bg-light-primary-container:hover {
+      background-color: #F46131;
+      color: #290500;
+    }
+    html.dark .hover\:bg-light-surface-container:hover { background-color: #33302B; }
+    html.dark .hover\:bg-light-surface-container-low:hover { background-color: #2A2824; }
+    html.dark .bg-light-primary\/60 { background-color: rgba(255, 181, 159, 0.45); }
+
+    html.dark .text-light-on-surface,
+    html.dark .hover\:text-light-on-surface:hover { color: #F5F4F0; }
+    html.dark .text-light-on-surface-variant { color: #A8A49B; }
+    html.dark .text-light-on-primary { color: #5E1700; }
+    html.dark .text-light-surface { color: #F5F4F0; }
+    html.dark .text-light-primary { color: #FFB59F; }
+    html.dark .text-light-primary\/20 { color: rgba(255, 181, 159, 0.16); }
+    html.dark .text-success { color: #90C5A4; }
+    html.dark .bg-success-container { background-color: rgba(44, 138, 91, 0.18); }
+    html.dark .text-on-success-container { color: #A7D7B8; }
+    html.dark .text-success-container { color: #90C5A4; }
+
+    html.dark .border-light-outline-variant { border-color: #36332D; }
+    html.dark .border-light-primary { border-color: #FFB59F; }
+    html.dark .border-light-primary\/30 { border-color: #36332D; }
+    html.dark .border-light-primary\/25 { border-color: rgba(255, 181, 159, 0.22); }
+    html.dark .border-success\/30 { border-color: #36332D; }
+    html.dark .hover\:border-light-outline:hover { border-color: #78746B; }
+
+    html.dark input::placeholder { color: #78746B; }
+    html.dark input:focus { border-color: #FFB59F; }
+    html.dark #landing-toast {
+      background-color: #2A2824;
+      color: #F5F4F0;
+      border: 1px solid #36332D;
+    }
+
+    /* Calm shadow stepping on dark surfaces */
+    html.dark .shadow-sm,
+    html.dark .shadow-md {
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.32), 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Dark-mode seamless Sankey edge fades matching #161513 canvas */
+    html.dark .sankey-fade-left {
+      background: linear-gradient(to right, #161513 0%, rgba(22, 21, 19, 0.9) 34%, rgba(22, 21, 19, 0) 100%) !important;
+    }
+    html.dark .sankey-fade-right {
+      background: linear-gradient(to left, #161513 0%, rgba(22, 21, 19, 0.92) 32%, rgba(22, 21, 19, 0) 100%) !important;
+    }
+
+    /* Editorial dark Sankey: warm stone text, desaturated bars & whisper-soft translucent ribbons */
+    html.dark .sankey-story-svg text[fill="#1C1B18"],
+    html.dark .sankey-stage svg text[fill="#1C1B18"] { fill: #F5F4F0; }
+    html.dark .sankey-story-svg text[fill="#5C5952"],
+    html.dark .sankey-stage svg text[fill="#5C5952"] { fill: #A8A49B; }
+    html.dark .sankey-story-svg text[fill="#14532D"],
+    html.dark .sankey-stage svg text[fill="#14532D"] { fill: #B7D9C3; }
+    html.dark .sankey-story-svg text[fill="#15803D"],
+    html.dark .sankey-stage svg text[fill="#15803D"] { fill: #84B396; }
+
+    /* Node bars toned down to calm editorial shades */
+    html.dark .sankey-story-svg rect[fill="#1C1B18"],
+    html.dark .sankey-stage svg rect[fill="#1C1B18"] { fill: #D6D3D1; }
+    html.dark .sankey-story-svg rect[fill="#E85D2A"],
+    html.dark .sankey-stage svg rect[fill="#E85D2A"] { fill: #D96B43; }
+    html.dark .sankey-story-svg rect[fill="#334155"],
+    html.dark .sankey-stage svg rect[fill="#334155"] { fill: #64748B; }
+    html.dark .sankey-story-svg rect[fill="#D97706"],
+    html.dark .sankey-stage svg rect[fill="#D97706"] { fill: #C98A3A; }
+    html.dark .sankey-story-svg rect[fill="#DC2626"],
+    html.dark .sankey-stage svg rect[fill="#DC2626"] { fill: #B85454; }
+    html.dark .sankey-story-svg rect[fill="#0F766E"],
+    html.dark .sankey-stage svg rect[fill="#0F766E"] { fill: #2D827B; }
+    html.dark .sankey-story-svg rect[fill="#0D9488"],
+    html.dark .sankey-stage svg rect[fill="#0D9488"] { fill: #3E968E; }
+    html.dark .sankey-story-svg rect[fill="#B45309"],
+    html.dark .sankey-stage svg rect[fill="#B45309"] { fill: #B87D3E; }
+    html.dark .sankey-story-svg rect[fill="#005F9C"],
+    html.dark .sankey-stage svg rect[fill="#005F9C"] { fill: #5C8FB5; }
+    html.dark .sankey-story-svg rect[fill="#14532D"],
+    html.dark .sankey-stage svg rect[fill="#14532D"] { fill: #3D7A58; }
+    html.dark .sankey-story-svg rect[fill="#15803D"],
+    html.dark .sankey-stage svg rect[fill="#15803D"] { fill: #53916D; }
+    html.dark .sankey-story-svg rect[fill="#22C55E"],
+    html.dark .sankey-stage svg rect[fill="#22C55E"] { fill: #74AD8A; }
+    html.dark .sankey-story-svg rect[fill="#8C887F"],
+    html.dark .sankey-stage svg rect[fill="#8C887F"] { fill: #78746B; }
+
+    /* Translucent pastel-veil ribbons over #161513 (calm, zero mud or neon) */
+    html.dark .sankey-story-svg path[fill="#FDE8E0"],
+    html.dark .sankey-stage svg path[fill="#FDE8E0"] { fill: #E85D2A; fill-opacity: 0.22; }
+    html.dark .sankey-story-svg path[fill="#E2E8F0"],
+    html.dark .sankey-stage svg path[fill="#E2E8F0"] { fill: #94A3B8; fill-opacity: 0.16; }
+    html.dark .sankey-story-svg path[fill="#FEF3C7"],
+    html.dark .sankey-stage svg path[fill="#FEF3C7"] { fill: #D97706; fill-opacity: 0.18; }
+    html.dark .sankey-story-svg path[fill="#FEE2E2"],
+    html.dark .sankey-stage svg path[fill="#FEE2E2"] { fill: #DC2626; fill-opacity: 0.18; }
+    html.dark .sankey-story-svg path[fill="#CCFBF1"],
+    html.dark .sankey-stage svg path[fill="#CCFBF1"] { fill: #0D9488; fill-opacity: 0.22; }
+    html.dark .sankey-story-svg path[fill="#E0F2FE"],
+    html.dark .sankey-stage svg path[fill="#E0F2FE"] { fill: #9CCAFF; fill-opacity: 0.16; }
+    html.dark .sankey-story-svg path[fill="#DCFCE7"],
+    html.dark .sankey-stage svg path[fill="#DCFCE7"] { fill: #6EA884; fill-opacity: 0.22; }
+    html.dark .sankey-story-svg path[fill="#EEEDE7"],
+    html.dark .sankey-stage svg path[fill="#EEEDE7"] { fill: #78746B; fill-opacity: 0.22; }
+
+    /* Calm architectural hairline depth & muted wires for Step 4 */
+    html.dark .s4-ai-hub,
+    html.dark .s4-post-card,
+    html.dark .s4-strat-card {
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28), 0 4px 12px rgba(0, 0, 0, 0.14);
+    }
+    html.dark .s4-wire[stroke="#E85D2A"] { stroke: #D96B43; stroke-opacity: 0.48; }
+    html.dark .s4-wire[stroke="#DC2626"] { stroke: #B85454; stroke-opacity: 0.45; }
+    html.dark .s4-wire[stroke="#334155"] { stroke: #94A3B8; stroke-opacity: 0.38; }
+    html.dark .s4-wire-out[stroke="#AA3000"] { stroke: #FFB59F; stroke-opacity: 0.45; }
+    html.dark .s4-wire-out[stroke="#15803D"] { stroke: #7AB893; stroke-opacity: 0.45; }
+    html.dark .s4-wire-out[stroke="#8C887F"] { stroke: #78746B; stroke-opacity: 0.4; }
   </style>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('distridash-theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -240,6 +388,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <div class="flex items-center gap-2.5">
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle dark mode"
+            aria-pressed="false"
+            title="Switch light / dark theme"
+            class="w-9 h-9 rounded bg-light-surface-container-lowest border border-light-outline-variant hover:bg-light-surface-container text-light-on-surface flex items-center justify-center transition-colors cursor-pointer"
+          >
+            <svg class="icon-moon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg class="icon-sun w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+          </button>
           <a href="../auth/Auth.html" class="px-3.5 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant hover:bg-light-surface-container font-label text-label-md text-light-on-surface transition-colors" data-design-text-token="label-md">Sign In</a>
           <a href="#early-access" class="px-3.5 py-1.5 rounded bg-light-primary hover:bg-light-primary-container font-label text-label-md text-light-on-primary transition-colors" data-design-text-token="label-md">Get Early Access</a>
         </div>
@@ -499,6 +663,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         toast.hidden = false;
         clearTimeout(showToast._timer);
         showToast._timer = setTimeout(() => { toast.hidden = true; }, 2800);
+      }
+
+      const themeToggle = document.getElementById('theme-toggle');
+      if (themeToggle) {
+        const syncToggle = () => {
+          const isDark = document.documentElement.classList.contains('dark');
+          themeToggle.setAttribute('aria-pressed', String(isDark));
+          themeToggle.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        };
+        syncToggle();
+        themeToggle.addEventListener('click', () => {
+          const isDark = document.documentElement.classList.toggle('dark');
+          try {
+            localStorage.setItem('distridash-theme', isDark ? 'dark' : 'light');
+          } catch (e) {}
+          syncToggle();
+        });
       }
 
       document.querySelectorAll('.ai-verify-btn').forEach((btn) => {
@@ -897,7 +1078,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     </span>
                     <div class="min-w-0">
                       <div class="font-headline text-[13px] text-light-on-surface leading-tight truncate">TikTok Clip</div>
-                      <div class="font-mono text-[11px] text-light-on-surface-variant tabular-nums">$680 MRR</div>
+                      <div class="font-mono text-[11px] text-success font-medium tabular-nums">$680 MRR</div>
                     </div>
                   </div>
                 </div>
